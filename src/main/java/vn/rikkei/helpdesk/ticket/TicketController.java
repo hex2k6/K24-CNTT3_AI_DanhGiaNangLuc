@@ -46,4 +46,19 @@ public class TicketController {
     public TicketResponse changeStatus(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest req) {
         return ticketService.changeStatus(id, req.status());
     }
+
+    @PostMapping("/{id}/assign")
+    public TicketResponse assign(@PathVariable Long id, @Valid @RequestBody AssignTicketRequest req) {
+        return ticketService.assign(id, req.assignee());
+    }
+
+    @GetMapping("/sla-breaches")
+    public java.util.List<SlaBreachResponse> slaBreaches() {
+        return ticketService.slaBreaches();
+    }
+
+    @GetMapping("/stats")
+    public TicketStatsResponse stats() {
+        return ticketService.stats();
+    }
 }
